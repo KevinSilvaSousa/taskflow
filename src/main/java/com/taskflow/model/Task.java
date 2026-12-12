@@ -1,0 +1,80 @@
+package com.taskflow.model;
+
+/*
+- Setter: modifica um atributo.
+- Getter: consulta e retorna o valor de um atributo.
+*/
+
+public class Task { // Aqui se faz a classe Task, ela vai ficar todos os atibutos que uma tarefa deve ter
+    private int id;
+    private String nome;
+    private String descricao;
+    private String prioridade;
+    private String status;
+    private String dataCriacao;
+    
+
+
+    
+    
+    public Task (String nome, String descricao, String status, String dataCriacao){
+        setNome(nome);
+        setDescricao(descricao);
+        setStatus(status);
+        setDataCriacao(dataCriacao);
+        // Aqui tem uma Pubic de Task que de parametro recebe os atributos da task, e dentro dela criamos os Setters
+    }
+
+
+// Logo abaixo os setters sao criados com sua propria logica 
+    public void setNome(String nome){
+        if (nome == null) {
+            throw new IllegalArgumentException("O nome nao pode ser nulo");
+        } else {
+            this.nome = nome;
+        }
+    }
+
+    public String getNome(){
+        return this.nome;
+    }
+
+
+    public void setDescricao(String descricao){
+            this.descricao = descricao == null ? "" : descricao;
+            // operador ternario. Ele e um if/else, porem mais  facil de compreender e mais facil de se manter
+    }
+
+    public String getDescricao(){
+        return this.descricao;
+    }
+
+
+    public void setStatus(String status){
+        if (status == null) {
+            throw new IllegalArgumentException("Inclua um status!");
+        } else {
+            this.status = status;
+        }
+    }
+
+    public String getStatus(){
+        return this.status;
+    }
+
+    
+    public void setDataCriacao(String dataCriacao){
+        if (dataCriacao == null) {
+            throw new IllegalArgumentException("Inclua a data de criação");
+        } else {
+            this.dataCriacao = dataCriacao;
+        }
+    }
+
+    public String getDataCriacao(){
+        return  this.dataCriacao;
+    }
+
+
+
+}
