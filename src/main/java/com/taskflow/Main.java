@@ -1,14 +1,77 @@
 package com.taskflow;
 
-import src.main.java.com.taskflow.moodel;
+import com.taskflow.model.Task;
+
+import java.util.ArrayList;
+import java.util.Scanner;
 
 public class Main {
     public static void main(String[] args) {
-        System.out.println("=========================================================================");
-        System.out.println("BEM VINDO AO TASKFLOW");
-        System.out.println("O gerenciador de Tarefas desenvolvido totalmente em Java!");
 
+        ArrayList <Task> tarefas = new ArrayList<>();
 
+        Scanner scanner = new Scanner(System.in);
+        int opcao = -1;
 
+        while (opcao != 3){
+            System.out.println("=========================================================================");
+            System.out.println("BEM VINDO AO TASKFLOW");
+            System.out.println("O gerenciador de Tarefas desenvolvido totalmente em Java!");
+            System.out.println("==========================================================================");
+
+            System.out.println("Escolha o que fazer no gerenciador de tarefas!");
+
+            System.out.println("1 - Cadastrar Tarefa");
+            System.out.println("2 - Listar Tarefas");
+            System.out.println("3 - Sair Tarefa");
+            
+            opcao = scanner.nextInt();
+            scanner.nextLine();
+            
+
+            if (opcao == 1){
+                System.out.println("Digite o nome da tarefa: ");
+                String nome = scanner.nextLine();
+
+                System.out.println("Escreva uma descrição para sua tarefa: ");
+                String descricao = scanner.nextLine();
+
+                System.out.println("Qual é o status dessa tarefa: ");
+                String status = scanner.nextLine();
+
+                System.out.println("DATA DE CRIAÇÃO: ");
+                String data = scanner.nextLine();
+
+                Task task = new Task(nome, descricao, status, data);
+                String mainTaskNome = task.getNome();
+                String mainTaskDescricao = task.getDescricao();
+                String mainTaskStatus = task.getStatus();
+                String mainTaskData = task.getDataCriacao();
+
+                System.out.println("Nome: " + mainTaskNome + 
+                "Descrição: " + mainTaskDescricao + 
+                "Status: " + mainTaskStatus + 
+                "Data: " + mainTaskData);
+                tarefas.add(task);
+        
+            }else if (opcao == 2){
+                for (int i = 0; i < tarefas.size(); i++){
+                    System.out.println("[ ] - " + tarefas.get(i));
+                    String mainTaskNome = tarefas.get(i).getNome();
+                    String mainTaskDescricao = tarefas.get(i).getDescricao();
+                    String mainTaskStatus = tarefas.get(i).getStatus();
+                    String mainTaskData = tarefas.get(i).getDataCriacao();
+                    System.out.println("Nome: " + mainTaskNome + 
+                    "Descrição: " + mainTaskDescricao + 
+                    "Status: " + mainTaskStatus + 
+                    "Data: " + mainTaskData);
+                }
+            }else if (opcao == 3){
+                System.out.println("Encerrando");
+                break;
+            }else{
+                System.out.println("Numero digitado invalido");
+            }
+        }scanner.close();
     }
 }
