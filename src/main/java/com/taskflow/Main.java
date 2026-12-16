@@ -1,6 +1,7 @@
 package com.taskflow;
 
 import com.taskflow.model.Task;
+import com.taskflow.enums.PrioridadeEnum;
 
 import java.util.ArrayList;
 import java.util.Scanner;
@@ -42,16 +43,22 @@ public class Main {
                 System.out.println("DATA DE CRIAÇÃO: ");
                 String data = scanner.nextLine();
 
-                Task task = new Task(nome, descricao, status, data);
+                System.out.println("Qual a prioridade da tarefa: ");
+                String entrada = scanner.nextLine();
+                PrioridadeEnum prioridadeEnum = PrioridadeEnum.valueOf(entrada);
+
+                Task task = new Task(nome, descricao, status, data, prioridadeEnum);
                 String mainTaskNome = task.getNome();
                 String mainTaskDescricao = task.getDescricao();
                 String mainTaskStatus = task.getStatus();
                 String mainTaskData = task.getDataCriacao();
+                PrioridadeEnum mainTaskPrioridade = task.getPrioridade();
 
                 System.out.println("Nome: " + mainTaskNome + 
                 "Descrição: " + mainTaskDescricao + 
                 "Status: " + mainTaskStatus + 
-                "Data: " + mainTaskData);
+                "Data: " + mainTaskData +
+                "Prioridade: " + mainTaskPrioridade );
                 tarefas.add(task);
         
             }else if (opcao == 2){

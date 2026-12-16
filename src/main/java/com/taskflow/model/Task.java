@@ -1,5 +1,7 @@
 package com.taskflow.model;
 
+import com.taskflow.enums.PrioridadeEnum;
+
 /*
 - Setter: modifica um atributo.
 - Getter: consulta e retorna o valor de um atributo.
@@ -9,29 +11,28 @@ public class Task { // Aqui se faz a classe Task, ela vai ficar todos os atibuto
     private int id;
     private String nome;
     private String descricao;
-    private String prioridade;
+    private PrioridadeEnum prioridade;
     private String status;
     private String dataCriacao;
     
 
-
     
-    
-    public Task (String nome, String descricao, String status, String dataCriacao){
+    public Task (String nome, String descricao, String status, String dataCriacao, PrioridadeEnum prioridade){
         setNome(nome);
         setDescricao(descricao);
         setStatus(status);
         setDataCriacao(dataCriacao);
+        setPrioridade(prioridade);
         // Aqui tem uma Pubic de Task que de parametro recebe os atributos da task, e dentro dela criamos os Setters
     }
 
 
 // Logo abaixo os setters sao criados com sua propria logica 
     public void setNome(String nome){
-        if (nome == null) {
-            throw new IllegalArgumentException("O nome nao pode ser nulo");
+        if (nome == null  || nome.isBlank()) {
+            throw new IllegalArgumentException("O nome não pode ser vazio ou conter apenas espaços");
         } else {
-            this.nome = nome;
+            this.nome = nome.trim();
         }
     }
 
@@ -75,6 +76,18 @@ public class Task { // Aqui se faz a classe Task, ela vai ficar todos os atibuto
         return  this.dataCriacao;
     }
 
+
+    public void setPrioridade(PrioridadeEnum prioridade){
+        if (prioridade == null) {
+            throw new IllegalArgumentException("Defina uma prioridade!");
+        } else {
+            this.prioridade = prioridade;
+        }
+    }
+
+        public PrioridadeEnum getPrioridade(){
+        return  this.prioridade;
+    }
 
 
 }
