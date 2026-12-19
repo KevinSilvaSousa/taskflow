@@ -15,7 +15,7 @@ public class Task { // Aqui se faz a classe Task, ela vai ficar todos os atibuto
     private String status;
     private String dataCriacao;
     
-
+// os Getters para criar eles é so deixar public e como se fosse criar uma função nova.
     
     public Task (String nome, String descricao, String status, String dataCriacao, PrioridadeEnum prioridade){
         setNome(nome);
