@@ -15,10 +15,7 @@ public class Main {
         Scanner scanner = new Scanner(System.in);
         int opcao = -1;
 
-        boolean resultadoValidacao = false;
-
-        PrioridadeEnum prioridadeEnum;
-
+        
         do {
             System.out.println("=========================================================================");
             System.out.println("BEM VINDO AO TASKFLOW");
@@ -26,15 +23,20 @@ public class Main {
             System.out.println("==========================================================================");
 
             System.out.println("Escolha o que fazer no gerenciador de tarefas!");
-
+            
             System.out.println("1 - Cadastrar Tarefa");
             System.out.println("2 - Listar Tarefas");
             System.out.println("3 - Sair Tarefa");
-
+            
             opcao = scanner.nextInt();
             scanner.nextLine();
+            
+            
+            if (opcao == 1) {
+                    boolean resultadoValidacao = false;
+                    PrioridadeEnum prioridadeEnum = null;
 
-                if (opcao == 1) {
+
                         System.out.println("Digite o nome da tarefa: ");
                         String nome = scanner.nextLine();
 
@@ -47,13 +49,16 @@ public class Main {
                         System.out.println("DATA DE CRIAÇÃO: ");
                         String data = scanner.nextLine();
 
+                        resultadoValidacao = false;
+
                         do{
                             System.out.println("Qual a prioridade da tarefa: ");
                             String entrada = scanner.nextLine();
 
                             try {
-                                prioridadeEnum = PrioridadeEnum.valueOf(entrada);
+                                prioridadeEnum = PrioridadeEnum.valueOf(entrada.toUpperCase());
                                 resultadoValidacao = true;
+                           
 
                         } catch (IllegalArgumentException e) {
                             System.out.println("Prioridade inválida! Tente novamente.");
@@ -61,36 +66,55 @@ public class Main {
 
                     } while (!resultadoValidacao);
         
-
-                Task task = new Task(nome, descricao, status, data, prioridadeEnum);
-
+                    
+                    Task task = new Task(nome, descricao, status, data, prioridadeEnum);
+                    
+                    tarefas.add(task);
+                
                 String mainTaskNome = task.getNome();
                 String mainTaskDescricao = task.getDescricao();
                 String mainTaskStatus = task.getStatus();
                 String mainTaskData = task.getDataCriacao();
                 PrioridadeEnum mainTaskPrioridade = task.getPrioridade();
 
-                System.out.println("Nome: " + mainTaskNome +
-                        "Descrição: " + mainTaskDescricao +
-                        "Status: " + mainTaskStatus +
-                        "Data: " + mainTaskData +
-                        "Prioridade: " + mainTaskPrioridade);
+                    System.out.println(
+                        "Nome: " + mainTaskNome +
+                        "\nDescrição: " + mainTaskDescricao +
+                        "\nStatus: " + mainTaskStatus +
+                        "\nData: " + mainTaskData +
+                        "\nPrioridade: " + mainTaskPrioridade
+                    );
 
-                tarefas.add(task);
 
             } else if (opcao == 2) {
-                for (int i = 0; i < tarefas.size(); i++) {
-                    System.out.println("[ ] - " + tarefas.get(i));
 
-                    String mainTaskNome = tarefas.get(i).getNome();
-                    String mainTaskDescricao = tarefas.get(i).getDescricao();
-                    String mainTaskStatus = tarefas.get(i).getStatus();
-                    String mainTaskData = tarefas.get(i).getDataCriacao();
+                /*
+                1. Verificar se existem tarefas cadastradas.
+                2. Percorrer o ArrayList<Task>.
+                3. Recuperar os dados de cada objeto.
+                4. Exibir as informações de cada tarefa.
+                */
 
-                    System.out.println("Nome: " + mainTaskNome +
-                            "Descrição: " + mainTaskDescricao +
-                            "Status: " + mainTaskStatus +
-                            "Data: " + mainTaskData);
+                if (tarefas.isEmpty()) {
+                    System.out.println("Nenhuma tarefa encontrada!!");
+                }else {
+                    for (Task tarefa: tarefas) {
+
+                        String mainTaskNome = tarefa.getNome();
+                        String mainTaskDescricao = tarefa.getDescricao();
+                        String mainTaskStatus = tarefa.getStatus();
+                        String mainTaskData = tarefa.getDataCriacao();
+                        PrioridadeEnum mainTaskPrioridade = tarefa.getPrioridade(); 
+
+                        System.out.println(
+                            "Nome: " + mainTaskNome +
+                            "\nDescrição: " + mainTaskDescricao +
+                            "\nStatus: " + mainTaskStatus +
+                            "\nData: " + mainTaskData +
+                            "\nPrioridade: " + mainTaskPrioridade
+                        );
+                        System.out.println("======================================================================");
+                    }
                 }
 
             } else if (opcao == 3) {
