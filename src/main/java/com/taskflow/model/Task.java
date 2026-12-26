@@ -15,7 +15,6 @@ public class Task { // Aqui se faz a classe Task, ela vai ficar todos os atibuto
     private String status;
     private String dataCriacao;
     
-// os Getters para criar eles é so deixar public e como se fosse criar uma função nova.
     
     public Task (String nome, String descricao, String status, String dataCriacao, PrioridadeEnum prioridade){
         setNome(nome);
@@ -27,7 +26,7 @@ public class Task { // Aqui se faz a classe Task, ela vai ficar todos os atibuto
     }
 
 
-// Logo abaixo os setters sao criados com sua propria logica 
+    // Logo abaixo os setters sao criados com sua propria logica 
     public void setNome(String nome){
         if (nome == null  || nome.isBlank()) {
             throw new IllegalArgumentException("O nome não pode ser vazio ou conter apenas espaços");
@@ -36,19 +35,11 @@ public class Task { // Aqui se faz a classe Task, ela vai ficar todos os atibuto
         }
     }
 
-    public String getNome(){
-        return this.nome;
-    }
-
-
     public void setDescricao(String descricao){
             this.descricao = descricao == null ? "" : descricao;
             // operador ternario. Ele e um if/else, porem mais  facil de compreender e mais facil de se manter
     }
 
-    public String getDescricao(){
-        return this.descricao;
-    }
 
 
     public void setStatus(String status){
@@ -59,9 +50,6 @@ public class Task { // Aqui se faz a classe Task, ela vai ficar todos os atibuto
         }
     }
 
-    public String getStatus(){
-        return this.status;
-    }
 
     
     public void setDataCriacao(String dataCriacao){
@@ -72,11 +60,7 @@ public class Task { // Aqui se faz a classe Task, ela vai ficar todos os atibuto
         }
     }
 
-    public String getDataCriacao(){
-        return  this.dataCriacao;
-    }
-
-
+        
     public void setPrioridade(PrioridadeEnum prioridade){
         if (prioridade == null) {
             throw new IllegalArgumentException("Defina uma prioridade!");
@@ -84,10 +68,33 @@ public class Task { // Aqui se faz a classe Task, ela vai ficar todos os atibuto
             this.prioridade = prioridade;
         }
     }
-
-        public PrioridadeEnum getPrioridade(){
-        return  this.prioridade;
+    
+    
+    // os Getters para criar eles é so deixar public e como se fosse criar uma função nova.
+    // Todos eles retornam e tem um 'this'
+    public String getNome(){
+        return this.nome;
     }
-
-
+    
+    
+    public PrioridadeEnum getPrioridade(){
+        return this.prioridade;
+    }
+    
+    
+    
+    public String getDescricao(){
+        return this.descricao;
+    }
+    
+    
+    public String getStatus(){
+        return this.status;
+    }
+    
+    
+    public String getDataCriacao(){
+        return this.dataCriacao;
+    }
 }
+
