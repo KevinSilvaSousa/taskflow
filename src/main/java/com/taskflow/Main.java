@@ -32,7 +32,8 @@ public class Main {
             
             System.out.println("1 - Cadastrar Tarefa");
             System.out.println("2 - Listar Tarefas");
-            System.out.println("3 - Sair Tarefa");
+            System.out.println("3 - Excluir tarefa");
+            System.out.println("4 - Sair");
             
             opcao = scanner.nextInt(); // Usa isso para que o usuario digite a opção do painel
             scanner.nextLine(); //Aqui ele le, e joga na condicional
@@ -141,8 +142,7 @@ public class Main {
                 }
 
             } else if (opcao == 3) {
-                System.out.println("Encerrando");
-                break;
+                
 
             } else {
                 System.out.println("Numero digitado invalido");

@@ -1,4 +1,6 @@
-package com.taskflow.model;
+ package com.taskflow.model;
+ package com.taskflow.TaskService;
+
 
 import com.taskflow.enums.PrioridadeEnum;
 
@@ -16,7 +18,8 @@ public class Task { // Aqui se faz a classe Task, ela vai ficar todos os atibuto
     private String dataCriacao;
     
     
-    public Task (String nome, String descricao, String status, String dataCriacao, PrioridadeEnum prioridade){
+    public Task (int id, String nome, String descricao, String status, String dataCriacao, PrioridadeEnum prioridade){
+        setId(id);
         setNome(nome);
         setDescricao(descricao);
         setStatus(status);
@@ -68,6 +71,10 @@ public class Task { // Aqui se faz a classe Task, ela vai ficar todos os atibuto
             this.prioridade = prioridade;
         }
     }
+
+    public void setId(int id){
+        this.id = id;
+    }
     
     
     // os Getters para criar eles é so deixar public e como se fosse criar uma função nova.
@@ -96,5 +103,10 @@ public class Task { // Aqui se faz a classe Task, ela vai ficar todos os atibuto
     public String getDataCriacao(){
         return this.dataCriacao;
     }
-}
 
+
+        public int getId(){
+            return this.id;
+        }
+
+}
