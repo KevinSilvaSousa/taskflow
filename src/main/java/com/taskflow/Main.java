@@ -3,6 +3,7 @@ package com.taskflow;
 
 import com.taskflow.model.Task;
 import com.taskflow.enums.PrioridadeEnum;
+import com.taskflow.service.*;
 
 import java.util.ArrayList;
 import java.util.Scanner;
@@ -142,7 +143,7 @@ public class Main {
                 }
 
             } else if (opcao == 3) {
-                
+
 
             } else {
                 System.out.println("Numero digitado invalido");
